@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untold Archive — Каталог курдской литературы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EFECE6;
+      --text-ink: #141413;
+      --text-muted: #57534E;
+      --border-hairline: #E4E0D8;
+      --accent-lapis: #1B365D;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(248, 247, 244, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-stats {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 0 0 16px;
+      max-width: 18ch;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .toc-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-ink);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-nav a:hover {
+      color: var(--accent-lapis);
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .catalog-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      max-width: 72ch;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .author-card,
+    .author-details {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .author-details { padding: 0; }
+
+    .author-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .author-details[open] .author-summary {
+      border-bottom-color: var(--border-hairline);
+    }
+
+    .author-summary::-webkit-details-marker { display: none; }
+
+    .author-heading strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .author-years, .tabular {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .author-body { padding: 18px 24px 24px; }
+
+    .author-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .author-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+
+    .author-role {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .author-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .author-bio {
+      margin: 0 0 18px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .works-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .work-item {
+      padding: 12px 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .work-item:target {
+      background: rgba(27, 54, 93, 0.05);
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+
+    .work-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+    }
+
+    .work-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .work-link {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-lapis);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(27, 54, 93, 0.28);
+      transition: border-color 0.15s ease;
+    }
+
+    .work-link:hover {
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .work-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-summary {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .authors-grid { grid-template-columns: 1fr; }
+      .work-meta { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://untoldarchive.com/ru/">Untold Archive</a>
+      <div class="header-stats">4 разделов · 12 писателей · 14 произведений</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="hero-kicker">Литературный архив · Сводный указатель</p>
+      <h1 class="hero-title">Каталог курдской литературы</h1>
+      <p class="hero-lead">
+        Систематизированное собрание на русском языке в трёх уровнях: этапы развития курдской литературы от классической поэзии XVI–XVII веков до современной прозы, писатели и их главные произведения на курманджи, сорани, а также на персидском и турецком языках.
+      </p>
+      <nav class="toc-nav" aria-label="Разделы каталога">
+        <a href="#ku-classical">Раздел I: Классическая поэзия и историография</a>
+        <a href="#ku-nineteenth">Раздел II: Сорани: поэзия XIX века</a>
+        <a href="#ku-modern">Раздел III: Рождение новой литературы</a>
+        <a href="#ku-contemporary">Раздел IV: Курдские писатели в современной прозе</a>
+      </nav>
+    </section>
+
+      <section class="catalog-section" id="ku-classical">
+        <div class="section-header">
+          <p class="section-kicker">Раздел I · 1597–1692 годы</p>
+          <h2 class="section-title">Классическая поэзия и историография</h2>
+          <p class="section-desc">Сочинения XVI–XVII веков: история курдских княжеств, суфийская лирика и поэма «Мем и Зин», считающаяся национальным эпосом курдов.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-bitlisi">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Шараф-хан Бидлиси</h3>
+                  <p class="author-role">Историк и правитель Бидлиса · <span class="tabular">р. 1543</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Курдский князь и историк, написавший одно из первых систематических сочинений об истории курдских династий.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-bitlisi-sharafname">
+                  <div class="work-row">
+                    <span class="work-code">КУ-01.01</span>
+                    <a class="work-link" href="./works/bitlisi-sharafname.html">Шарафнаме</a>
+                    <span class="work-meta">1597 · Историческая хроника</span>
+                  </div>
+                  <p class="work-summary">История курдских княжеств и династий, составленная на персидском языке.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-ciziri">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мелайе Джизири</h3>
+                  <p class="author-role">Суфийский поэт · <span class="tabular">1570–1640</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Поэт из Джизре, один из самых значительных авторов классической курдской поэзии на курманджи.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-cizri-diwan">
+                  <div class="work-row">
+                    <span class="work-code">КУ-01.02</span>
+                    <a class="work-link" href="./works/cizri-diwan.html">Диван</a>
+                    <span class="work-meta">XVII век · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Мистическая и любовная лирика на курманджи, в которой земная любовь становится образом любви к Богу.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-teyran">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Фекийе Тайран</h3>
+                  <p class="author-role">Поэт и учёный-богослов · <span class="tabular">1590–1660</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Поэт круга Джизири; в стихах обращался к суфийским и народным сюжетам.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-teyran-sheikh-senan">
+                  <div class="work-row">
+                    <span class="work-code">КУ-01.03</span>
+                    <a class="work-link" href="./works/teyran-sheikh-senan.html">Хекая о шейхе Санъане</a>
+                    <span class="work-meta">XVII век · Поэма</span>
+                  </div>
+                  <p class="work-summary">Поэма о суфийском шейхе Санъане, влюбившемся в христианскую девушку и пережившем ради неё духовный кризис.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-xani">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Ахмад Хани</h3>
+                  <p class="author-role">Поэт, автор курдского национального эпоса · <span class="tabular">1650–1707</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Поэт, мыслитель и суфий, родом из области Хаккари; его поэма «Мем и Зин» стала краеугольным камнем курдской литературы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-xani-mem-u-zin">
+                  <div class="work-row">
+                    <span class="work-code">КУ-01.04</span>
+                    <a class="work-link" href="./works/xani-mem-u-zin.html">Мем и Зин</a>
+                    <span class="work-meta">1692 · Поэма</span>
+                  </div>
+                  <p class="work-summary">История любви Мема и Зин, юноши и девушки из разных знатных домов, которых разлучает коварный Беко.</p>
+                </li>
+                <li class="work-item" id="work-xani-nubihara-bicukan">
+                  <div class="work-row">
+                    <span class="work-code">КУ-01.05</span>
+                    <a class="work-link" href="./works/xani-nubihara-bicukan.html">Нубихара бичукан («Весна детей»)</a>
+                    <span class="work-meta">1683 · Стихотворный словарь</span>
+                  </div>
+                  <p class="work-summary">Рифмованный арабско-курдский словарь, составленный для учеников.</p>
+                </li>
+              </ul>
+            </article>
+
+        </div>
+      </section>
+
+      <section class="catalog-section" id="ku-nineteenth">
+        <div class="section-header">
+          <p class="section-kicker">Раздел II · XIX век годы</p>
+          <h2 class="section-title">Сорани: поэзия XIX века</h2>
+          <p class="section-desc">Становление литературы на сорани при дворе Бабанов и пробуждение национального чувства в поэзии.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-nali">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нали</h3>
+                  <p class="author-role">Основоположник классической поэзии на сорани · <span class="tabular">1798–1855</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Поэт, родом из Шахризора; благодаря его стихам сорани стал языком высокой литературы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-nali-diwan">
+                  <div class="work-row">
+                    <span class="work-code">КУ-02.01</span>
+                    <a class="work-link" href="./works/nali-diwan.html">Диван</a>
+                    <span class="work-meta">XIX век · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Лирическая поэзия на сорани, в которой соединились любовные и философские мотивы.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-koyi">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Хаджи Кадир Койи</h3>
+                  <p class="author-role">Поэт-просветитель · <span class="tabular">1817–1897</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Поэт из города Койя, один из первых авторов, поставивших в центр стихов судьбу курдского народа.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-koyi-diwan">
+                  <div class="work-row">
+                    <span class="work-code">КУ-02.02</span>
+                    <a class="work-link" href="./works/koyi-diwan.html">Диван</a>
+                    <span class="work-meta">XIX век · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Стихи о бедности, неграмотности и необходимости пробуждения курдского народа.</p>
+                </li>
+              </ul>
+            </article>
+
+        </div>
+      </section>
+
+      <section class="catalog-section" id="ku-modern">
+        <div class="section-header">
+          <p class="section-kicker">Раздел III · 1932–1954 годы</p>
+          <h2 class="section-title">Рождение новой литературы</h2>
+          <p class="section-desc">Печать на латинице, первые романы на курманджи и реформа поэтического языка на сорани.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-bedirxan">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Джеладет Бедирхан</h3>
+                  <p class="author-role">Просветитель, публицист, реформатор письменности · <span class="tabular">1893–1951</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Курдский интеллектуал, основавший в Дамаске журнал «Хавар» и разработавший латинский алфавит для курманджи.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-bedirxan-hawar">
+                  <div class="work-row">
+                    <span class="work-code">КУ-03.01</span>
+                    <a class="work-link" href="./works/bedirxan-hawar.html">Hawar («Зов»)</a>
+                    <span class="work-meta">1932 · Литературно-публицистический журнал</span>
+                  </div>
+                  <p class="work-summary">Журнал на курманджи, издававшийся в Дамаске латиницей и ставший площадкой для новой курдской литературы.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-semo">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Эреб Шамилов (Эребе Шемо)</h3>
+                  <p class="author-role">Прозаик · <span class="tabular">1897–1978</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Курдский писатель из Армении, один из основателей курдской прозы на курманджи.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-semo-sivane-kurd">
+                  <div class="work-row">
+                    <span class="work-code">КУ-03.02</span>
+                    <a class="work-link" href="./works/semo-sivane-kurd.html">Курдский пастух</a>
+                    <span class="work-meta">1935 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о жизни курдского пастуха, написанный в Советской Армении.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-goran">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Абдулла Горан</h3>
+                  <p class="author-role">Основатель современной курдской поэзии · <span class="tabular">1904–1962</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Поэт, обновивший сорани и введший свободную форму и новые темы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-goran-firmesk-u-hunar">
+                  <div class="work-row">
+                    <span class="work-code">КУ-03.03</span>
+                    <a class="work-link" href="./works/goran-firmesk-u-hunar.html">Слёзы и искусство</a>
+                    <span class="work-meta">1950 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Сборник, в котором поэт сочетает любовную лирику с социальными мотивами.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-cegerxwin">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Джегерхвин</h3>
+                  <p class="author-role">Поэт, классик курдской поэзии XX века · <span class="tabular">1903–1984</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Родился в Мардине, жил в Сирии, умер в Швеции; писал на курманджи.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-cegerxwin-sewra-azadi">
+                  <div class="work-row">
+                    <span class="work-code">КУ-03.04</span>
+                    <a class="work-link" href="./works/cegerxwin-sewra-azadi.html">Сеура азади («Революция свободы»)</a>
+                    <span class="work-meta">1954 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Стихи, воспевающие свободу, борьбу и достоинство курдского народа.</p>
+                </li>
+              </ul>
+            </article>
+
+        </div>
+      </section>
+
+      <section class="catalog-section" id="ku-contemporary">
+        <div class="section-header">
+          <p class="section-kicker">Раздел IV · 1955–1998 годы</p>
+          <h2 class="section-title">Курдские писатели в современной прозе</h2>
+          <p class="section-desc">Романы курдских писателей второй половины XX века — на турецком и курманджи.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-kemal">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Яшар Кемаль</h3>
+                  <p class="author-role">Романист курдского происхождения · <span class="tabular">1923–2015</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Один из крупнейших прозаиков Турции, писавший на турецком; в центре его книг — жизнь анатолийской деревни.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-kemal-ince-memed">
+                  <div class="work-row">
+                    <span class="work-code">КУ-04.01</span>
+                    <a class="work-link" href="./works/kemal-ince-memed.html">Мемед, мой ястреб</a>
+                    <span class="work-meta">1955 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о юном крестьянине Мемеде, который уходит в горы и становится разбойником, мстящим за обиды.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-uzun">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мехмед Узун</h3>
+                  <p class="author-role">Романист, эссеист, исследователь литературы · <span class="tabular">1953–2007</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Писатель из Турции, жил в Швеции; один из создателей современной прозы на курманджи.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-uzun-siya-evine">
+                  <div class="work-row">
+                    <span class="work-code">КУ-04.02</span>
+                    <a class="work-link" href="./works/uzun-siya-evine.html">Тень любви</a>
+                    <span class="work-meta">1989 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о любви, власти и памяти в мире курдской устной традиции.</p>
+                </li>
+                <li class="work-item" id="work-uzun-roni-mina-evine">
+                  <div class="work-row">
+                    <span class="work-code">КУ-04.03</span>
+                    <a class="work-link" href="./works/uzun-roni-mina-evine.html">Свет как любовь, тьма как смерть</a>
+                    <span class="work-meta">1998 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о любви, насилии и истории Курдистана.</p>
+                </li>
+              </ul>
+            </article>
+
+        </div>
+      </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Untold Archive — Собрание курдской литературы</span>
+    <span>© <a href="https://untoldarchive.com/ru/" class="work-link">UntoldArchive.com</a></span>
+  </footer>
+</body>
+</html>
